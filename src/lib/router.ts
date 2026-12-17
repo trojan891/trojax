@@ -1,7 +1,14 @@
 import { useCallback, useEffect, useState } from 'react';
+import { normalizeAdminPath } from '../shared/validation';
 
-export const HIDDEN_ADMIN_ROUTE: string =
-  (import.meta.env.VITE_ADMIN_PATH as string | undefined)?.trim() || '/studio-control';
+export const HIDDEN_ADMIN_ROUTE: string = normalizeAdminPath(
+  import.meta.env.VITE_ADMIN_PATH as string | undefined,
+);
+
+function normalizePathname(p: string): string {
+  if (!p || p === '/') return '/';
+  return p.replace(/\/+$/, '') || '/';
+}
 
 export function scrollToHashTarget(hashId: string): void {
   const cleanId = hashId.replace(/^#/, '');
@@ -18,12 +25,14 @@ export function scrollToHashTarget(hashId: string): void {
 }
 
 export function useSpaRoute() {
-  const [pathname, setPathname] = useState<string>(() => window.location.pathname || '/');
+  const [pathname, setPathname] = useState<string>(() =>
+    normalizePathname(window.location.pathname || '/'),
+  );
   const [activeHash, setActiveHash] = useState<string>(() => window.location.hash || '');
 
   useEffect(() => {
     const onPopState = () => {
-      setPathname(window.location.pathname || '/');
+      setPathname(normalizePathname(window.location.pathname || '/'));
       setActiveHash(window.location.hash || '');
     };
     window.addEventListener('popstate', onPopState);

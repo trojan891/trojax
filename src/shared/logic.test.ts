@@ -19,13 +19,23 @@ import {
   SEED_TECHNOLOGIES,
   SEED_TESTIMONIALS,
 } from './seedData';
-import { inquiryFormSchema, isValidSafeUrl, newsletterSchema, slugify } from './validation';
+import {
+  inquiryFormSchema,
+  isValidSafeUrl,
+  newsletterSchema,
+  normalizeAdminPath,
+  slugify,
+} from './validation';
 
 test('slugify and safe URL checks prevent unsafe schemes', () => {
   assert.equal(slugify('THE TroGYM — Gym Management!'), 'the-trogym-gym-management');
   assert.equal(isValidSafeUrl('javascript:alert(1)', false), false);
   assert.equal(isValidSafeUrl('https://trojax.in/projects/the-trogym', false), true);
   assert.equal(isValidSafeUrl('/projects/the-trogym', false), true);
+  assert.equal(normalizeAdminPath(undefined), '/studio-control');
+  assert.equal(normalizeAdminPath('trojax-vault'), '/trojax-vault');
+  assert.equal(normalizeAdminPath('"/trojax-vault/"'), '/trojax-vault');
+  assert.equal(normalizeAdminPath('/admin'), '/studio-control');
 });
 
 test('default seed data enforces empty-until-published policy and draft pricing plans', () => {

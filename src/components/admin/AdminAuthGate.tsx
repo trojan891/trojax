@@ -16,7 +16,14 @@ export function AdminAuthGate({ onNavigateHome }: { onNavigateHome: () => void }
     try {
       await signInWithGoogle();
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Google sign-in failed.');
+      const msg = err instanceof Error ? err.message : 'Google sign-in failed.';
+      if (msg.includes('unauthorized-domain')) {
+        setError(
+          `Domain "${window.location.hostname}" is not yet authorized for Google Sign-In. Add it in Firebase Console -> Authentication -> Settings -> Authorized domains (Project: gen-lang-client-0247240190).`,
+        );
+      } else {
+        setError(msg);
+      }
     } finally {
       setBusy(false);
     }

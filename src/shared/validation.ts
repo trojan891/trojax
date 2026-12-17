@@ -245,3 +245,16 @@ export const ALLOWED_ADMIN_ROUTES = [
   '/privacy-policy',
   '/terms',
 ] as const;
+
+export function normalizeAdminPath(raw?: string): string {
+  const cleaned = (raw ?? '')
+    .trim()
+    .replace(/^['"]+|['"]+$/g, '')
+    .trim()
+    .replace(/\/+$/, '');
+  if (!cleaned || cleaned === '/admin' || cleaned === 'admin') {
+    return '/studio-control';
+  }
+  return cleaned.startsWith('/') ? cleaned : `/${cleaned}`;
+}
+
