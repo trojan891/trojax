@@ -1,0 +1,442 @@
+{
+  "entities": {
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Global TROJAX branding, navigation items, hero configuration, process steps, about content, contact details, footer, and section visibility.",
+      "type": "object",
+      "properties": {
+        "siteName": { "type": "string", "maxLength": 80 },
+        "tagline": { "type": "string", "maxLength": 200 },
+        "logoText": { "type": "string", "maxLength": 40 },
+        "logoUrl": { "type": "string", "maxLength": 500 },
+        "faviconUrl": { "type": "string", "maxLength": 500 },
+        "primaryColor": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "secondaryColor": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "deepColor": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "lightBgColor": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "seoTitle": { "type": "string", "maxLength": 120 },
+        "seoDescription": { "type": "string", "maxLength": 320 },
+        "ogImageUrl": { "type": "string", "maxLength": 500 },
+        "navItems": { "type": "array" },
+        "quoteButtonText": { "type": "string", "maxLength": 40 },
+        "quoteButtonHref": { "type": "string", "maxLength": 200 },
+        "heroHeading": { "type": "string", "maxLength": 160 },
+        "heroRotatingWords": { "type": "array" },
+        "heroSubtitle": { "type": "string", "maxLength": 500 },
+        "heroPrimaryCtaText": { "type": "string", "maxLength": 50 },
+        "heroPrimaryCtaHref": { "type": "string", "maxLength": 200 },
+        "heroSecondaryCtaText": { "type": "string", "maxLength": 50 },
+        "heroSecondaryCtaHref": { "type": "string", "maxLength": 200 },
+        "heroVisualUrl": { "type": "string", "maxLength": 500 },
+        "heroShowMouseParallax": { "type": "boolean" },
+        "sectionsConfig": { "type": "array" },
+        "processHeading": { "type": "string", "maxLength": 160 },
+        "processSubheading": { "type": "string", "maxLength": 400 },
+        "processSteps": { "type": "array" },
+        "aboutHeading": { "type": "string", "maxLength": 140 },
+        "aboutIntro": { "type": "string", "maxLength": 3000 },
+        "aboutMission": { "type": "string", "maxLength": 1500 },
+        "aboutVision": { "type": "string", "maxLength": 1500 },
+        "aboutFounderName": { "type": "string", "maxLength": 100 },
+        "aboutFounderRole": { "type": "string", "maxLength": 120 },
+        "aboutFounderBio": { "type": "string", "maxLength": 2000 },
+        "aboutFounderImageUrl": { "type": "string", "maxLength": 500 },
+        "aboutSkills": { "type": "array" },
+        "aboutAchievements": { "type": "array" },
+        "contactHeading": { "type": "string", "maxLength": 140 },
+        "contactSubheading": { "type": "string", "maxLength": 400 },
+        "contactEmail": { "type": "string", "maxLength": 150 },
+        "contactPhone": { "type": "string", "maxLength": 40 },
+        "whatsappNumber": { "type": "string", "maxLength": 40 },
+        "officeAddress": { "type": "string", "maxLength": 240 },
+        "instagramUrl": { "type": "string", "maxLength": 300 },
+        "githubUrl": { "type": "string", "maxLength": 300 },
+        "linkedinUrl": { "type": "string", "maxLength": 300 },
+        "xUrl": { "type": "string", "maxLength": 300 },
+        "youtubeUrl": { "type": "string", "maxLength": 300 },
+        "footerDescription": { "type": "string", "maxLength": 360 },
+        "footerCopyright": { "type": "string", "maxLength": 140 },
+        "footerShowSystemStatus": { "type": "boolean" },
+        "footerSystemStatusText": { "type": "string", "maxLength": 80 },
+        "footerShowIstClock": { "type": "boolean" },
+        "footerShowNewsletter": { "type": "boolean" },
+        "privacyPolicyMarkdown": { "type": "string", "maxLength": 20000 },
+        "termsMarkdown": { "type": "string", "maxLength": 20000 },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["siteName", "tagline", "heroHeading", "heroSubtitle", "updatedAt", "updatedBy"]
+    },
+    "ServiceItem": {
+      "title": "ServiceItem",
+      "description": "Manageable agency service card and selector item.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 140 },
+        "slug": { "type": "string", "pattern": "^[a-z0-9\\-]+$", "maxLength": 140 },
+        "category": { "type": "string", "maxLength": 80 },
+        "shortDescription": { "type": "string", "maxLength": 360 },
+        "fullDescription": { "type": "string", "maxLength": 4000 },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "features": { "type": "array" },
+        "technologies": { "type": "array" },
+        "deliveryPeriod": { "type": "string", "maxLength": 60 },
+        "startingPriceLabel": { "type": "string", "maxLength": 60 },
+        "ctaText": { "type": "string", "maxLength": 50 },
+        "featured": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["draft", "published"] },
+        "sortOrder": { "type": "number" },
+        "authorId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "slug", "category", "shortDescription", "status", "sortOrder", "authorId", "createdAt", "updatedAt"]
+    },
+    "TechnologyItem": {
+      "title": "TechnologyItem",
+      "description": "Technology entry for the animated horizontal technology marquee.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 60 },
+        "category": { "type": "string", "maxLength": 60 },
+        "iconName": { "type": "string", "maxLength": 60 },
+        "description": { "type": "string", "maxLength": 180 },
+        "status": { "type": "string", "enum": ["draft", "published"] },
+        "sortOrder": { "type": "number" },
+        "authorId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "category", "status", "sortOrder", "authorId", "createdAt", "updatedAt"]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "Agency portfolio project and ready-to-deploy solution (e.g. THE TroGYM).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 120 },
+        "slug": { "type": "string", "pattern": "^[a-z0-9\\-]+$", "maxLength": 140 },
+        "category": { "type": "string", "maxLength": 60 },
+        "systemBadge": { "type": "string", "maxLength": 80 },
+        "shortSummary": { "type": "string", "maxLength": 320 },
+        "description": { "type": "string", "maxLength": 4000 },
+        "coverImageUrl": { "type": "string", "maxLength": 500 },
+        "galleryUrls": { "type": "array" },
+        "videoUrl": { "type": "string", "maxLength": 500 },
+        "liveDemoUrl": { "type": "string", "maxLength": 500 },
+        "technologies": { "type": "array" },
+        "features": { "type": "array" },
+        "featured": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["draft", "preview", "published"] },
+        "sortOrder": { "type": "number" },
+        "authorId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "slug", "category", "description", "featured", "status", "sortOrder", "authorId", "createdAt", "updatedAt"]
+    },
+    "ProjectCategoryConfig": {
+      "title": "ProjectCategoryConfig",
+      "description": "Manageable portfolio filter category.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 60 },
+        "slug": { "type": "string", "pattern": "^[a-z0-9\\-]+$", "maxLength": 60 },
+        "visible": { "type": "boolean" },
+        "sortOrder": { "type": "number" },
+        "authorId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "slug", "visible", "sortOrder", "authorId", "createdAt", "updatedAt"]
+    },
+    "PricingPlan": {
+      "title": "PricingPlan",
+      "description": "Website development pricing plan with Development Only vs Complete Live Website options.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 100 },
+        "devOnlyPriceInr": { "type": "number" },
+        "completeLivePriceInr": { "type": "number" },
+        "originalPriceInr": { "type": "number" },
+        "discountLabel": { "type": "string", "maxLength": 40 },
+        "priceLabel": { "type": "string", "maxLength": 60 },
+        "description": { "type": "string", "maxLength": 400 },
+        "pagesLabel": { "type": "string", "maxLength": 60 },
+        "includedFeatures": { "type": "array" },
+        "excludedFeatures": { "type": "array" },
+        "deliveryPeriod": { "type": "string", "maxLength": 60 },
+        "maintenanceInfo": { "type": "string", "maxLength": 160 },
+        "recommended": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["draft", "published"] },
+        "sortOrder": { "type": "number" },
+        "authorId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "priceLabel", "description", "status", "sortOrder", "authorId", "createdAt", "updatedAt"]
+    },
+    "CalculatorModule": {
+      "title": "CalculatorModule",
+      "description": "Configurable interactive project cost calculator module.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 100 },
+        "description": { "type": "string", "maxLength": 240 },
+        "category": { "type": "string", "enum": ["core", "addon", "recurring"] },
+        "billingType": { "type": "string", "enum": ["one_time", "monthly", "yearly"] },
+        "priceInr": { "type": "number" },
+        "dependsOnId": { "type": "string", "maxLength": 128 },
+        "availableInDevOnly": { "type": "boolean" },
+        "availableInCompleteLive": { "type": "boolean" },
+        "defaultSelected": { "type": "boolean" },
+        "enabled": { "type": "boolean" },
+        "sortOrder": { "type": "number" },
+        "authorId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "category", "billingType", "priceInr", "enabled", "sortOrder", "authorId", "createdAt", "updatedAt"]
+    },
+    "TeamMember": {
+      "title": "TeamMember",
+      "description": "Agency team member profile (hidden until published).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 100 },
+        "role": { "type": "string", "maxLength": 120 },
+        "bio": { "type": "string", "maxLength": 600 },
+        "photoUrl": { "type": "string", "maxLength": 500 },
+        "skills": { "type": "array" },
+        "status": { "type": "string", "enum": ["draft", "published"] },
+        "sortOrder": { "type": "number" },
+        "authorId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "role", "status", "sortOrder", "authorId", "createdAt", "updatedAt"]
+    },
+    "Testimonial": {
+      "title": "Testimonial",
+      "description": "Verified client testimonial or review (hidden until published).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "clientName": { "type": "string", "maxLength": 100 },
+        "clientRole": { "type": "string", "maxLength": 100 },
+        "company": { "type": "string", "maxLength": 100 },
+        "quote": { "type": "string", "maxLength": 800 },
+        "rating": { "type": "number" },
+        "logoUrl": { "type": "string", "maxLength": 500 },
+        "status": { "type": "string", "enum": ["draft", "published"] },
+        "sortOrder": { "type": "number" },
+        "authorId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "clientName", "quote", "status", "sortOrder", "authorId", "createdAt", "updatedAt"]
+    },
+    "FaqItem": {
+      "title": "FaqItem",
+      "description": "Frequently asked question entry (hidden until published).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "question": { "type": "string", "maxLength": 240 },
+        "answer": { "type": "string", "maxLength": 2000 },
+        "category": { "type": "string", "maxLength": 60 },
+        "status": { "type": "string", "enum": ["draft", "published"] },
+        "sortOrder": { "type": "number" },
+        "authorId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "question", "answer", "status", "sortOrder", "authorId", "createdAt", "updatedAt"]
+    },
+    "ProjectInquiry": {
+      "title": "ProjectInquiry",
+      "description": "Client project inquiry with attached pricing calculator scope (admin-only read).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "fullName": { "type": "string", "maxLength": 100 },
+        "companyName": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 180 },
+        "phoneOrWhatsapp": { "type": "string", "maxLength": 40 },
+        "requiredService": { "type": "string", "maxLength": 100 },
+        "projectType": { "type": "string", "maxLength": 100 },
+        "estimatedBudget": { "type": "string", "maxLength": 80 },
+        "expectedDeliveryDate": { "type": "string", "maxLength": 40 },
+        "description": { "type": "string", "maxLength": 4000 },
+        "attachmentName": { "type": "string", "maxLength": 160 },
+        "attachmentUrl": { "type": "string", "maxLength": 500 },
+        "pricingMode": { "type": "string", "enum": ["dev_only", "complete_live", "none"] },
+        "selectedModuleNames": { "type": "array" },
+        "estimatedOneTimeInr": { "type": "number" },
+        "estimatedRecurringInr": { "type": "number" },
+        "status": { "type": "string", "enum": ["new", "reviewed", "archived"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "fullName", "email", "requiredService", "description", "status", "createdAt"]
+    },
+    "NewsletterSubscriber": {
+      "title": "NewsletterSubscriber",
+      "description": "Newsletter subscription email (admin-only read).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 180 },
+        "status": { "type": "string", "enum": ["active", "unsubscribed"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "email", "status", "createdAt"]
+    },
+    "AdminRoleRecord": {
+      "title": "AdminRoleRecord",
+      "description": "Trusted role assignment record for admin and editor RBAC.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 200 },
+        "role": { "type": "string", "enum": ["admin", "editor"] },
+        "twoFactorEnabled": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role", "twoFactorEnabled", "createdAt", "updatedAt"]
+    },
+    "UserPublicProfile": {
+      "title": "UserPublicProfile",
+      "description": "Non-PII display profile for authenticated staff.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "displayName": { "type": "string", "maxLength": 100 },
+        "twoFactorEnabled": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "twoFactorEnabled", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Isolated PII profile storing user email.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 200 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable administrator and editor action log.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "actorUid": { "type": "string", "maxLength": 128 },
+        "actorEmail": { "type": "string", "maxLength": 200 },
+        "actorRole": { "type": "string", "enum": ["admin", "editor"] },
+        "action": { "type": "string", "maxLength": 80 },
+        "targetType": { "type": "string", "maxLength": 60 },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "summary": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "actorUid", "actorEmail", "actorRole", "action", "targetType", "targetId", "summary", "createdAt"]
+    },
+    "MediaAsset": {
+      "title": "MediaAsset",
+      "description": "Metadata for validated uploaded media assets.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "filename": { "type": "string", "maxLength": 160 },
+        "originalName": { "type": "string", "maxLength": 160 },
+        "mimeType": { "type": "string", "enum": ["image/png", "image/jpeg", "image/webp"] },
+        "sizeBytes": { "type": "number" },
+        "url": { "type": "string", "maxLength": 500 },
+        "uploadedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "filename", "originalName", "mimeType", "sizeBytes", "url", "uploadedBy", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/SiteSettings" },
+      "description": "Global TROJAX configuration and visual editor content."
+    },
+    "/services/{serviceId}": {
+      "schema": { "$ref": "#/entities/ServiceItem" },
+      "description": "Manageable agency service cards and interactive selector items."
+    },
+    "/technologies/{techId}": {
+      "schema": { "$ref": "#/entities/TechnologyItem" },
+      "description": "Manageable technology items for the animated marquee."
+    },
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/Project" },
+      "description": "Portfolio projects & ready-to-deploy systems (THE TroGYM featured)."
+    },
+    "/project_categories/{catId}": {
+      "schema": { "$ref": "#/entities/ProjectCategoryConfig" },
+      "description": "Manageable project category filters."
+    },
+    "/pricing_plans/{planId}": {
+      "schema": { "$ref": "#/entities/PricingPlan" },
+      "description": "Website development pricing plans (draft until approved by admin)."
+    },
+    "/calculator_modules/{moduleId}": {
+      "schema": { "$ref": "#/entities/CalculatorModule" },
+      "description": "Interactive project cost calculator modules."
+    },
+    "/team_members/{memberId}": {
+      "schema": { "$ref": "#/entities/TeamMember" },
+      "description": "Published team member profiles."
+    },
+    "/testimonials/{testimonialId}": {
+      "schema": { "$ref": "#/entities/Testimonial" },
+      "description": "Published client testimonials."
+    },
+    "/faqs/{faqId}": {
+      "schema": { "$ref": "#/entities/FaqItem" },
+      "description": "Published frequently asked questions."
+    },
+    "/inquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/ProjectInquiry" },
+      "description": "Client project inquiries (public create, admin-only read/manage)."
+    },
+    "/newsletter_subscribers/{subId}": {
+      "schema": { "$ref": "#/entities/NewsletterSubscriber" },
+      "description": "Newsletter email signups (public create, admin-only read/manage)."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRoleRecord" },
+      "description": "Trusted RBAC role registry mapping UIDs to admin or editor roles."
+    },
+    "/users/{userId}/public/{docId}": {
+      "schema": { "$ref": "#/entities/UserPublicProfile" },
+      "description": "Non-PII staff display profile."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "PII-isolated private user record."
+    },
+    "/audit_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Append-only immutable audit log."
+    },
+    "/media_assets/{assetId}": {
+      "schema": { "$ref": "#/entities/MediaAsset" },
+      "description": "Uploaded image asset records."
+    }
+  }
+}
