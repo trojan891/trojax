@@ -252,7 +252,15 @@ export function TrojaxProvider({ children }: { children: React.ReactNode }) {
       const seeded = settingsSnap.exists();
       setIsFirestoreSeeded(seeded);
       if (seeded) {
-        setSettings({ ...SEED_SETTINGS, ...(settingsSnap.data() as Partial<SiteSettings>) });
+        const remote = settingsSnap.data() as Partial<SiteSettings>;
+        setSettings({
+          ...SEED_SETTINGS,
+          ...remote,
+          faviconUrl: remote.faviconUrl || SEED_SETTINGS.faviconUrl,
+          contactEmail: remote.contactEmail || SEED_SETTINGS.contactEmail,
+          contactPhone: remote.contactPhone || SEED_SETTINGS.contactPhone,
+          whatsappNumber: remote.whatsappNumber || SEED_SETTINGS.whatsappNumber,
+        });
       } else {
         setSettings(SEED_SETTINGS);
       }

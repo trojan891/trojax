@@ -148,7 +148,7 @@ export function SiteFooter({ navigate }: SiteFooterProps) {
 
         {/* Directory Columns — Only show configured columns, NEVER expose Admin/Login */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-white/20">
-          <div className="md:col-span-5 space-y-4">
+          <div className={`${hasContactColumn ? 'md:col-span-4' : 'md:col-span-5'} space-y-4`}>
             <div className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
               {effectiveSettings.siteName}
             </div>
@@ -227,13 +227,13 @@ export function SiteFooter({ navigate }: SiteFooterProps) {
           </div>
 
           {hasContactColumn && (
-            <div className="md:col-span-2 space-y-3">
+            <div className="md:col-span-3 space-y-3">
               <h4 className="text-xs font-semibold uppercase tracking-[0.16em] text-sky-200">
                 Connect
               </h4>
               <ul className="space-y-2 text-sm text-sky-50">
                 {effectiveSettings.contactEmail && (
-                  <li className="truncate">
+                  <li className="break-all">
                     <a href={`mailto:${effectiveSettings.contactEmail}`} className="hover:text-white">
                       {effectiveSettings.contactEmail}
                     </a>

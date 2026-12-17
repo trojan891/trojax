@@ -26,7 +26,7 @@
       "destination": "/api/index.ts"
     },
     {
-      "source": "/((?!api/|uploads/|assets/|src/assets/|robots\\.txt|sitemap\\.xml).*)",
+      "source": "/((?!api/|uploads/|assets/|src/assets/|favicon\\.svg|favicon\\.ico|robots\\.txt|sitemap\\.xml).*)",
       "destination": "/index.html"
     }
   ]

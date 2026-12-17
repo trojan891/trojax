@@ -46,9 +46,10 @@ test('default seed data enforces empty-until-published policy and draft pricing 
   assert.equal(SEED_FAQS.length, 0);
   assert.equal(SEED_SETTINGS.aboutFounderName, '');
   assert.equal(SEED_SETTINGS.aboutAchievements.length, 0);
-  assert.equal(SEED_SETTINGS.contactEmail, '');
-  assert.equal(SEED_SETTINGS.contactPhone, '');
-  assert.equal(SEED_SETTINGS.whatsappNumber, '');
+  assert.equal(SEED_SETTINGS.contactEmail, 'trojax.tech@gmail.com');
+  assert.equal(SEED_SETTINGS.contactPhone, '+91 8910459607');
+  assert.equal(SEED_SETTINGS.whatsappNumber, '918910459607');
+  assert.equal(SEED_SETTINGS.faviconUrl, '/favicon.svg');
 
   assert.equal(SEED_PROJECTS.length, 1);
   assert.equal(SEED_PROJECTS[0].title, 'THE TroGYM');
